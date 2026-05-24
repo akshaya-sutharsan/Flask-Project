@@ -180,85 +180,85 @@ def get_student(id):
 
 # # ---------------- UPDATE STUDENT ----------------
 
-# @app.route("/api/students/<int:id>", methods=["PUT"])
-# def update_student(id):
+@app.route("/api/students/<int:id>", methods=["PUT"])
+def update_student(id):
 
-#     try:
+    try:
 
-#         student = Student.query.get(id)
+        student = Student.query.get(id)
 
-#         if not student:
-#             return jsonify({
-#                 "error": "Student not found"
-#             }), 404
+        if not student:
+            return jsonify({
+                "error": "Student not found"
+            }), 404
 
-#         data = request.get_json()
+        data = request.get_json()
 
-#         if not data:
-#             return jsonify({
-#                 "error": "No data provided"
-#             }), 400
+        if not data:
+            return jsonify({
+                "error": "No data provided"
+            }), 400
 
-#         full_name = data.get("full_name")
-#         email = data.get("email")
-#         age = data.get("age")
-#         cgpa = data.get("cgpa")
-#         joined_date = data.get("joined_date")
+        full_name = data.get("full_name")
+        email = data.get("email")
+        age = data.get("age")
+        cgpa = data.get("cgpa")
+        joined_date = data.get("joined_date")
 
-#         # VALIDATIONS
+        # VALIDATIONS
 
-#         if full_name == "":
-#             return jsonify({
-#                 "error": "Full name is required"
-#             }), 400
+        if full_name == "":
+            return jsonify({
+                "error": "Full name is required"
+            }), 400
 
-#         if email == "":
-#             return jsonify({
-#                 "error": "Email is required"
-#             }), 400
+        if email == "":
+            return jsonify({
+                "error": "Email is required"
+            }), 400
 
-#         if age is not None and age <= 0:
-#             return jsonify({
-#                 "error": "Age must be positive"
-#             }), 400
+        if age is not None and age <= 0:
+            return jsonify({
+                "error": "Age must be positive"
+            }), 400
 
-#         # UNIQUE EMAIL CHECK
+        # UNIQUE EMAIL CHECK
 
-#         if email:
+        if email:
 
-#             existing_email = Student.query.filter_by(email=email).first()
+            existing_email = Student.query.filter_by(email=email).first()
 
-#             if existing_email and existing_email.id != student.id:
-#                 return jsonify({
-#                     "error": "Email already exists"
-#                 }), 400
+            if existing_email and existing_email.id != student.id:
+                return jsonify({
+                    "error": "Email already exists"
+                }), 400
 
-#             student.email = email
+            student.email = email
 
-#         # UPDATE DATA
+        # UPDATE DATA
 
-#         if full_name:
-#             student.full_name = full_name
+        if full_name:
+            student.full_name = full_name
 
-#         if age is not None:
-#             student.age = age
+        if age is not None:
+            student.age = age
 
-#         if cgpa is not None:
-#             student.cgpa = cgpa
+        if cgpa is not None:
+            student.cgpa = cgpa
 
-#         if joined_date:
-#             student.joined_date = datetime.strptime(joined_date, "%Y-%m-%d")
+        if joined_date:
+            student.joined_date = datetime.strptime(joined_date, "%Y-%m-%d")
 
-#         db.session.commit()
+        db.session.commit()
 
-#         return jsonify({
-#             "message": "Student updated successfully"
-#         })
+        return jsonify({
+            "message": "Student updated successfully"
+        })
 
-#     except Exception as e:
-#         return jsonify({
-#             "error": str(e)
-#         }), 500
+    except Exception as e:
+        return jsonify({
+            "error": str(e)
+        }), 500
 
 # # ---------------- DELETE STUDENT ----------------
 
