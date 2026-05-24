@@ -262,29 +262,29 @@ def update_student(id):
 
 # # ---------------- DELETE STUDENT ----------------
 
-# @app.route("/api/students/<int:id>", methods=["DELETE"])
-# def delete_student(id):
+@app.route("/api/students/<int:id>", methods=["DELETE"])
+def delete_student(id):
 
-#     try:
+    try:
 
-#         student = Student.query.get(id)
+        student = Student.query.get(id)
 
-#         if not student:
-#             return jsonify({
-#                 "error": "Student not found"
-#             }), 404
+        if not student:
+            return jsonify({
+                "error": "Student not found"
+            }), 404
 
-#         db.session.delete(student)
-#         db.session.commit()
+        db.session.delete(student)
+        db.session.commit()
 
-#         return jsonify({
-#             "message": "Student deleted successfully"
-#         })
+        return jsonify({
+            "message": "Student deleted successfully"
+        })
 
-#     except Exception as e:
-#         return jsonify({
-#             "error": str(e)
-#         }), 500
+    except Exception as e:
+        return jsonify({
+            "error": str(e)
+        }), 500
 
 # # ---------------- CREATE COURSE ----------------
 
