@@ -117,36 +117,36 @@ def create_student():
 
 # # ---------------- GET ALL STUDENTS ----------------
 
-# @app.route("/api/students", methods=["GET"])
-# def get_students():
+@app.route("/api/students", methods=["GET"])
+def get_students():
 
-#     try:
+    try:
 
-#         students = Student.query.all()
+        students = Student.query.all()
 
-#         all_students = []
+        all_students = []
 
-#         for student in students:
+        for student in students:
 
-#             student_data = {
-#                 "id": student.id,
-#                 "full_name": student.full_name,
-#                 "email": student.email,
-#                 "age": student.age,
-#                 "cgpa": student.cgpa,
-#                 "is_active": student.is_active,
-#                 "joined_date": str(student.joined_date),
-#                 "created_at": str(student.created_at)
-#             }
+            student_data = {
+                "id": student.id,
+                "full_name": student.full_name,
+                "email": student.email,
+                "age": student.age,
+                "cgpa": student.cgpa,
+                "is_active": student.is_active,
+                "joined_date": str(student.joined_date),
+                "created_at": str(student.created_at)
+            }
 
-#             all_students.append(student_data)
+            all_students.append(student_data)
 
-#         return jsonify(all_students)
+        return jsonify(all_students)
 
-#     except Exception as e:
-#         return jsonify({
-#             "error": str(e)
-#         }), 500
+    except Exception as e:
+        return jsonify({
+            "error": str(e)
+        }), 500
 
 # # ---------------- GET ONE STUDENT ----------------
 
