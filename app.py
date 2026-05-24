@@ -150,33 +150,33 @@ def get_students():
 
 # # ---------------- GET ONE STUDENT ----------------
 
-# @app.route("/api/students/<int:id>", methods=["GET"])
-# def get_student(id):
+@app.route("/api/students/<int:id>", methods=["GET"])
+def get_student(id):
 
-#     try:
+    try:
 
-#         student = Student.query.get(id)
+        student = Student.query.get(id)
 
-#         if not student:
-#             return jsonify({
-#                 "error": "Student not found"
-#             }), 404
+        if not student:
+            return jsonify({
+                "error": "Student not found"
+            }), 404
 
-#         return jsonify({
-#             "id": student.id,
-#             "full_name": student.full_name,
-#             "email": student.email,
-#             "age": student.age,
-#             "cgpa": student.cgpa,
-#             "is_active": student.is_active,
-#             "joined_date": str(student.joined_date),
-#             "created_at": str(student.created_at)
-#         })
+        return jsonify({
+            "id": student.id,
+            "full_name": student.full_name,
+            "email": student.email,
+            "age": student.age,
+            "cgpa": student.cgpa,
+            "is_active": student.is_active,
+            "joined_date": str(student.joined_date),
+            "created_at": str(student.created_at)
+        })
 
-#     except Exception as e:
-#         return jsonify({
-#             "error": str(e)
-#         }), 500
+    except Exception as e:
+        return jsonify({
+            "error": str(e)
+        }), 500
 
 # # ---------------- UPDATE STUDENT ----------------
 
