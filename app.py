@@ -29,91 +29,91 @@ class Student(db.Model):
 #     is_available = db.Column(db.Boolean, default=True)
 #     created_at = db.Column(db.DateTime, default=datetime.utcnow)
 
-# with app.app_context():
-#     db.create_all()
+with app.app_context():
+    db.create_all()
 
-# @app.route("/")
-# def home():
-#     return "Flask CRUD API Running Successfully"
+@app.route("/")
+def home():
+    return "Flask CRUD API Running Successfully"
 
-# @app.route("/api/students", methods=["POST"])
-# def create_student():
+@app.route("/api/students", methods=["POST"])
+def create_student():
 
-#     try:
+    try:
 
-#         data = request.get_json()
+        data = request.get_json()
 
-#         if not data:
-#             return jsonify({
-#                 "error": "No data provided"
-#             }), 400
+        if not data:
+            return jsonify({
+                "error": "No data provided"
+            }), 400
 
-#         full_name = data.get("full_name")
-#         email = data.get("email")
-#         age = data.get("age")
-#         cgpa = data.get("cgpa", 0.0)
-#         joined_date = data.get("joined_date")
+        full_name = data.get("full_name")
+        email = data.get("email")
+        age = data.get("age")
+        cgpa = data.get("cgpa", 0.0)
+        joined_date = data.get("joined_date")
 
-#         # VALIDATIONS
+        # VALIDATIONS
 
-#         if not full_name:
-#             return jsonify({
-#                 "error": "Full name is required"
-#             }), 400
+        if not full_name:
+            return jsonify({
+                "error": "Full name is required"
+            }), 400
 
-#         if not email:
-#             return jsonify({
-#                 "error": "Email is required"
-#             }), 400
+        if not email:
+            return jsonify({
+                "error": "Email is required"
+            }), 400
 
-#         existing_email = Student.query.filter_by(email=email).first()
+        existing_email = Student.query.filter_by(email=email).first()
 
-#         if existing_email:
-#             return jsonify({
-#                 "error": "Email already exists"
-#             }), 400
+        if existing_email:
+            return jsonify({
+                "error": "Email already exists"
+            }), 400
 
-#         if age is None:
-#             return jsonify({
-#                 "error": "Age is required"
-#             }), 400
+        if age is None:
+            return jsonify({
+                "error": "Age is required"
+            }), 400
 
-#         if age <= 0:
-#             return jsonify({
-#                 "error": "Age must be positive"
-#             }), 400
+        if age <= 0:
+            return jsonify({
+                "error": "Age must be positive"
+            }), 400
 
-#         if not joined_date:
-#             return jsonify({
-#                 "error": "Joined date is required"
-#             }), 400
+        if not joined_date:
+            return jsonify({
+                "error": "Joined date is required"
+            }), 400
 
-#         # CREATE STUDENT
+        # CREATE STUDENT
 
-#         student = Student(
-#             full_name=full_name,
-#             email=email,
-#             age=age,
-#             cgpa=cgpa,
-#             joined_date=datetime.strptime(joined_date, "%Y-%m-%d")
-#         )
+        student = Student(
+            full_name=full_name,
+            email=email,
+            age=age,
+            cgpa=cgpa,
+            joined_date=datetime.strptime(joined_date, "%Y-%m-%d")
+        )
 
-#         db.session.add(student)
-#         db.session.commit()
+        db.session.add(student)
+        db.session.commit()
 
-#         return jsonify({
-#             "message": "Student created successfully"
-#         }), 201
+        return jsonify({
+            "message": "Student created successfully"
+        }), 201
 
-#     except OperationalError:
-#         return jsonify({
-#             "error": "Database connection failed"
-#         }), 500
+    except OperationalError:
+        return jsonify({
+            "error": "Database connection failed"
+        }), 500
 
-#     except Exception as e:
-#         return jsonify({
-#             "error": str(e)
-#         }), 500
+    except Exception as e:
+        return jsonify({
+            "error": str(e)
+        }), 500
 
 # # ---------------- GET ALL STUDENTS ----------------
 
